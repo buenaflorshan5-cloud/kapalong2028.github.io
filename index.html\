@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAPALONG 2028 — The Local Journal</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:75px;
+}
+
+body{
+    background:#eee9dc;
+    color:#171717;
+    font-family:Georgia,"Times New Roman",serif;
+}
+
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+.top{
+    background:#141414;
+    color:#aaa69c;
+    height:32px;
+    padding:0 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font:700 9px Arial,sans-serif;
+    letter-spacing:1.5px;
+}
+
+/* MOVING BANNER */
+.ticker{
+    height:44px;
+    overflow:hidden;
+    background:#c8b36f;
+    border-bottom:1px solid #a79357;
+    display:flex;
+    align-items:center;
+}
+
+.ticker-track{
+    display:flex;
+    width:max-content;
+    animation:moveTicker 25s linear infinite;
+}
+
+.ticker-track span{
+    white-space:nowrap;
+    padding-right:100px;
+    font:700 10px Arial,sans-serif;
+    letter-spacing:2px;
+}
+
+@keyframes moveTicker{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+}
+
+/* MASTHEAD */
+header{
+    text-align:center;
+    padding:55px 5% 38px;
+    border-bottom:1px solid #222;
+}
+
+.logo{
+    font-size:clamp(55px,10vw,110px);
+    line-height:.8;
+    letter-spacing:8px;
+    font-weight:bold;
+}
+
+.tagline{
+    margin-top:22px;
+    color:#77736a;
+    font:700 9px Arial,sans-serif;
+    letter-spacing:5px;
+}
+
+/* NAV */
+nav{
+    position:sticky;
+    top:0;
+    z-index:999;
+    background:rgba(238,233,220,.96);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid #c8c0b2;
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    padding:16px;
+    overflow-x:auto;
+}
+
+nav a{
+    flex-shrink:0;
+    font:700 10px Arial,sans-serif;
+    letter-spacing:1.5px;
+}
+
+nav a:hover{color:#9b8243}
+
+/* GENERAL */
+.container{
+    width:88%;
+    max-width:1200px;
+    margin:auto;
+}
+
+.section{
+    padding:90px 0;
+}
+
+.section-title{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:40px;
+}
+
+.section-title h2{
+    font-size:40px;
+}
+
+.section-number{
+    color:#9c8447;
+    font:700 10px Arial,sans-serif;
+}
+
+.rule{
+    height:1px;
+    flex:1;
+    background:#222;
+}
+
+.category{
+    color:#9b8243;
+    margin-bottom:12px;
+    font:700 9px Arial,sans-serif;
+    letter-spacing:2px;
+}
+
+.photo{
+    overflow:hidden;
+}
+
+.photo img{
+    transition:transform .7s ease;
+}
+
+.photo:hover img{
+    transform:scale(1.07);
+}
+
+/* COVER */
+.cover{
+    height:720px;
+    position:relative;
+    overflow:hidden;
+    color:white;
+}
+
+.cover-bg{
+    position:absolute;
+    inset:0;
+}
+
+.cover-bg img{
+    object-position:center;
+}
+
+.cover-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        90deg,
+        rgba(0,0,0,.92),
+        rgba(0,0,0,.63) 55%,
+        rgba(0,0,0,.18)
+    );
+}
+
+.cover-content{
+    position:relative;
+    z-index:2;
+    width:88%;
+    max-width:1200px;
+    height:100%;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.cover-label{
+    background:#c8b36f;
+    color:#171717;
+    width:max-content;
+    padding:8px 13px;
+    margin-bottom:15px;
+    font:700 9px Arial,sans-serif;
+    letter-spacing:2px;
+}
+
+.cover-date{
+    color:#d3cec1;
+    margin-bottom:25px;
+    font:9px Arial,sans-serif;
+    letter-spacing:2px;
+}
+
+.cover h1{
+    font-size:clamp(48px,7vw,95px);
+    line-height:.88;
+    letter-spacing:-3px;
+}
+
+.cover p{
+    max-width:720px;
+}
+
+.cover-lead{
+    margin-top:28px;
+    font:16px/1.7 Arial,sans-serif;
+}
+
+.cover-line{
+    width:75px;
+    height:3px;
+    background:#c8b36f;
+    margin:25px 0;
+}
+
+.cover-description{
+    color:#d0ccc2;
+    font:13px/1.8 Arial,sans-serif;
+}
+
+.cover-button{
+    margin-top:28px;
+    width:max-content;
+    padding:14px 18px;
+    border:1px solid #ddd5c6;
+    font:700 9px Arial,sans-serif;
+    letter-spacing:1.5px;
+}
+
+.cover-button:hover{
+    background:#c8b36f;
+    color:#111;
+}
+
+/* NEWS */
+.news-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:24px;
+}
+
+.feature,
+.news-card,
+.card{
+    background:#faf8f1;
+    border:1px solid #c9c2b5;
+}
+
+.feature-photo{
+    height:420px;
+}
+
+.feature-content{
+    padding:30px;
+}
+
+.feature h3{
+    font-size:38px;
+    line-height:1.12;
+}
+
+.feature p,
+.news-card p,
+.card p{
+    color:#69665f;
+    font:13px/1.8 Arial,sans-serif;
+}
+
+.feature-content>p{
+    margin-top:15px;
+}
+
+.side-news{
+    display:grid;
+    gap:20px;
+}
+
+.news-card-photo{
+    height:210px;
+}
+
+.news-card-content{
+    padding:25px;
+}
+
+.news-card h3{
+    font-size:25px;
+    line-height:1.25;
+}
+
+.news-card-content>p{
+    margin-top:13px;
+}
+
+/* READ MORE */
+.more{
+    display:none;
+    margin-top:20px;
+    padding-top:20px;
+    border-top:1px solid #c8c1b5;
+}
+
+.more.open{
+    display:block;
+}
+
+.more p{
+    margin-bottom:17px;
+}
+
+.read-btn{
+    margin-top:20px;
+    padding:12px 17px;
+    background:transparent;
+    border:1px solid #555;
+    cursor:pointer;
+    font:700 9px Arial,sans-serif;
+    letter-spacing:1.5px;
+}
+
+.read-btn:hover{
+    background:#c8b36f;
+    border-color:#c8b36f;
+}
+
+/* OPINION */
+.opinion{
+    background:#151515;
+    color:white;
+}
+
+.opinion .rule{background:#666}
+
+.opinion-photo{
+    height:430px;
+    margin-bottom:40px;
+}
+
+.opinion h2{
+    max-width:900px;
+    font-size:clamp(42px,6vw,75px);
+    line-height:1.05;
+}
+
+.opinion-intro{
+    max-width:760px;
+    margin-top:25px;
+    color:#aaa;
+    font:15px/1.9 Arial,sans-serif;
+}
+
+.opinion .read-btn{
+    color:white;
+    border-color:#777;
+}
+
+.opinion .more{
+    max-width:800px;
+    border-color:#444;
+}
+
+.opinion .more p{
+    color:#bbb;
+}
+
+/* COMMUNITY */
+.intro{
+    max-width:760px;
+    margin-bottom:40px;
+    color:#69665f;
+    font:15px/1.9 Arial,sans-serif;
+}
+
+.community-grid,
+.agri-grid,
+.food-grid,
+.sports-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.card-photo{
+    height:270px;
+}
+
+.card-content{
+    padding:27px;
+}
+
+.card h3{
+    font-size:25px;
+    line-height:1.3;
+}
+
+.card-content>p{
+    margin-top:15px;
+}
+
+.voice{
+    margin-top:20px;
+    padding:18px;
+    background:#e4d8b8;
+    border-left:4px solid #a28a48;
+}
+
+.voice strong{
+    font:700 9px Arial,sans-serif;
+    letter-spacing:2px;
+}
+
+.voice p{
+    color:#333;
+    font-family:Georgia,serif;
+    font-style:italic;
+}
+
+/* PLACES */
+.places{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+.place-large{
+    height:600px;
+    position:relative;
+    overflow:hidden;
+}
+
+.place-side{
+    display:grid;
+    gap:20px;
+}
+
+.place-small{
+    height:290px;
+    position:relative;
+    overflow:hidden;
+}
+
+.place-large img,
+.place-small img{
+    transition:transform .8s ease;
+}
+
+.place-large:hover img,
+.place-small:hover img{
+    transform:scale(1.07);
+}
+
+.place-caption{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    padding:80px 25px 25px;
+    color:white;
+    background:linear-gradient(transparent,rgba(0,0,0,.9));
+}
+
+.place-caption h3{
+    font-size:30px;
+}
+
+/* SPORTS */
+.sports{
+    background:#ddd4bf;
+}
+
+.sport-photo{
+    height:270px;
+}
+
+.sport-number{
+    color:#a28a48;
+    font:700 40px Arial,sans-serif;
+}
+
+/* SPECIAL REPORT */
+.special{
+    padding:110px 0;
+}
+
+.special-head{
+    max-width:950px;
+    margin:auto;
+}
+
+.special-head h2{
+    font-size:clamp(45px,6vw,80px);
+    line-height:1.05;
+}
+
+.meta{
+    margin-top:25px;
+    color:#777;
+    font:10px/1.8 Arial,sans-serif;
+    letter-spacing:1px;
+}
+
+.special-photo{
+    max-width:950px;
+    height:500px;
+    margin:55px auto 0;
+}
+
+.article{
+    max-width:760px;
+    margin:55px auto 0;
+}
+
+.article p{
+    margin-bottom:27px;
+    font-size:17px;
+    line-height:2;
+}
+
+/* QUOTE */
+.quote{
+    padding:110px 8%;
+    text-align:center;
+}
+
+.quote-mark{
+    color:#a28a48;
+    font-size:80px;
+}
+
+blockquote{
+    max-width:900px;
+    margin:auto;
+    font-size:clamp(30px,4vw,50px);
+    line-height:1.3;
+}
+
+.quote-source{
+    display:block;
+    margin-top:30px;
+    color:#777;
+    font:700 9px Arial,sans-serif;
+    letter-spacing:2px;
+}
+
+/* FOOTER */
+footer{
+    background:#111;
+    color:white;
+    padding:70px 5%;
+    text-align:center;
+}
+
+.footer-logo{
+    font-size:52px;
+    letter-spacing:7px;
+}
+
+.footer-text{
+    margin-top:15px;
+    color:#777;
+    font:9px/1.8 Arial,sans-serif;
+    letter-spacing:3px;
+}
+
+/* MOBILE */
+@media(max-width:850px){
+
+    nav{
+        justify-content:flex-start;
+    }
+
+    .news-grid,
+    .community-grid,
+    .agri-grid,
+    .food-grid,
+    .sports-grid,
+    .places{
+        grid-template-columns:1fr;
+    }
+
+    .cover{
+        height:680px;
+    }
+
+    .cover h1{
+        font-size:50px;
+        letter-spacing:-1px;
+    }
+
+    .place-large{
+        height:430px;
+    }
+}
+
+@media(max-width:500px){
+
+    .top{
+        font-size:7px;
+    }
+
+    .logo{
+        font-size:48px;
+        letter-spacing:4px;
+    }
+
+    .cover h1{
+        font-size:42px;
+    }
+
+    .section{
+        padding:65px 0;
+    }
+
+    .section-title h2{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP -->
+<div class="top">
+    <span>THURSDAY • AUGUST 27 • 2028</span>
+    <span>KAPALONG • DAVAO DEL NORTE • PHILIPPINES</span>
+</div>
+
+<!-- MOVING BANNER -->
+<div class="ticker">
+    <div class="ticker-track">
+        <span>
+            KAPALONG 2028 • NEWS • OPINION • COMMUNITY • AGRICULTURE • PEOPLE • PLACES • FOOD • SPORTS •
+        </span>
+        <span>
+            KAPALONG 2028 • NEWS • OPINION • COMMUNITY • AGRICULTURE • PEOPLE • PLACES • FOOD • SPORTS •
+        </span>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">KAPALONG</div>
+    <div class="tagline">A LOCAL JOURNAL FOR THE FUTURE</div>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#home">HOME</a>
+    <a href="#news">NEWS</a>
+    <a href="#opinion">OPINION</a>
+    <a href="#community">COMMUNITY</a>
+    <a href="#agriculture">AGRICULTURE</a>
+    <a href="#places">PLACES</a>
+    <a href="#food">FOOD</a>
+    <a href="#sports">SPORTS</a>
+</nav>
+
+<!-- =====================================================
+     COVER
+===================================================== -->
+<section id="home" class="cover">
+
+    <div class="cover-bg">
+        <img
+            src="https://live.staticflickr.com/65535/52683505659_2e38183174_h.jpg"
+            alt="Kapalong Town Hall"
+        >
+    </div>
+
+    <div class="cover-overlay"></div>
+
+    <div class="cover-content">
+
+        <div class="cover-label">COVER STORY • 2028</div>
+
+        <div class="cover-date">
+            AUGUST 27, 2028 • KAPALONG, DAVAO DEL NORTE
+        </div>
+
+        <h1>
+            THE<br>
+            KAPALONG<br>
+            AHEAD
+        </h1>
+
+        <p class="cover-lead">
+            A closer look at the people, places,
+            livelihoods and ideas shaping the future
+            of Kapalong.
+        </p>
+
+        <div class="cover-line"></div>
+
+        <p class="cover-description">
+            From agricultural communities and schools
+            to public spaces, tourism and local enterprise,
+            Kapalong's future is being shaped by the people
+            who live here.
+        </p>
+
+        <a class="cover-button" href="#news">
+            EXPLORE THE STORIES ↓
+        </a>
+
+    </div>
+</section>
+
+<!-- =====================================================
+     NEWS
+===================================================== -->
+<section id="news" class="section">
+
+<div class="container">
+
+<div class="section-title">
+    <div class="section-number">01</div>
+    <h2>NEWS</h2>
+    <div class="rule"></div>
+</div>
+
+<div class="news-grid">
+
+<!-- NEWS 1 -->
+<article class="feature">
+
+    <div class="feature-photo photo">
+        <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Workers%20from%20the%20Davao%20Light%20and%20Power%20Company%20installs%20electric%20distribution%20poles%20in%20Kapalong%2C%20Davao%20del%20Norte.jpg"
+            alt="Infrastructure work in Kapalong"
+        >
+    </div>
+
+    <div class="feature-content">
+
+        <div class="category">DEVELOPMENT</div>
+
+        <h3>
+            Building the Kapalong of Tomorrow
+        </h3>
+
+        <p>
+            Infrastructure affects the way residents
+            travel, work, study and connect with services.
+        </p>
+
+        <button class="read-btn"
+        onclick="toggleArticle('n1',this)">
+            READ MORE →
+        </button>
+
+        <div id="n1" class="more">
+
+            <p>
+                Roads, electrical infrastructure and public
+                facilities are part of the foundation of
+                community development.
+            </p>
+
+            <p>
+                For rural residents, reliable infrastructure
+                can influence access to education, healthcare,
+                markets and employment.
+            </p>
+
+            <p>
+                Agricultural communities also depend on
+                transportation networks to move products
+                from farms to buyers.
+            </p>
+
+            <p>
+                As Kapalong develops, infrastructure decisions
+                will affect how communities experience
+                economic opportunities.
+            </p>
+
+            <p>
+                The challenge is to make development useful
+                not only in the town center but throughout
+                the municipality.
+            </p>
+
+        </div>
+    </div>
+</article>
+
+
+<div class="side-news">
+
+<!-- NEWS 2 -->
+<article class="news-card">
+
+    <div class="news-card-photo photo">
+        <img
+            src="https://live.staticflickr.com/65535/52683364165_cf8542430d_h.jpg"
+            alt="Motorcycles on a Kapalong street"
+        >
+    </div>
+
+    <div class="news-card-content">
+
+        <div class="category">TRANSPORTATION</div>
+
+        <h3>
+            Moving Through Kapalong
+        </h3>
+
+        <p>
+            Transportation remains part of everyday
+            community life.
+        </p>
+
+        <button class="read-btn"
+        onclick="toggleArticle('n2',this)">
+            READ MORE →
+        </button>
+
+        <div id="n2" class="more">
+
+            <p>
+                For students, workers and farmers,
+                transportation connects homes with schools,
+                workplaces and markets.
+            </p>
+
+            <p>
+                The future of mobility will depend on
+                infrastructure as well as the needs
+                of local residents.
+            </p>
+
+        </div>
+
+    </div>
+</article>
+
+
+<!-- NEWS 3 -->
+<article class="news-card">
+
+    <div class="news-card-photo photo">
+        <img
+            src="https://edgedavao.net/wp-content/uploads/2017/01/24kapalongflood2.jpg"
+            alt="Flooding in Kapalong"
+        >
+    </div>
+
+    <div class="news-card-content">
+
+        <div class="category">ENVIRONMENT</div>
+
+        <h3>
+            When Heavy Rain Changes the Day
+        </h3>
+
+        <p>
+            Flooding can affect homes, farms,
+            roads and transportation.
+        </p>
+
+        <button class="read-btn"
+        onclick="toggleArticle('n3',this)">
+            READ MORE →
+        </button>
+
+        <div id="n3" class="more">
+
+            <p>
+                Flood events demonstrate how closely
+                communities are connected to their
+                surrounding environment.
+            </p>
+
+            <p>
+                Preparedness, communication and
+                community cooperation are important
+                when severe weather arrives.
+            </p>
+
+        </div>
+
+    </div>
+</article>
+
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- =====================================================
+     OPINION
+===================================================== -->
+<section id="opinion" class="section opinion">
+
+<div class="container">
+
+<div class="section-title">
+    <div class="section-number">02</div>
+    <h2>OPINION</h2>
+    <div class="rule"></div>
+</div>
+
+<div class="opinion-photo photo">
+    <img
+        src="https://live.staticflickr.com/65535/52682934141_43a7d53605_h.jpg"
+        alt="Transportation in Kapalong"
+    >
+</div>
+
+<div class="category">EDITORIAL</div>
+
+<h2>
+    Progress should never make
+    Kapalong forget who it is.
+</h2>
+
+<p class="opinion-intro">
+    Modernization is important, but development
+    should strengthen the identity, livelihood
+    and environment of the community.
+</p>
+
+<button class="read-btn"
+onclick="toggleArticle('op1',this)">
+    READ FULL OPINION →
+</button>
+
+<div id="op1" class="more">
+
+<p>
+Progress is often measured through buildings,
+roads, technology and investment.
+</p>
+
+<p>
+But a community cannot be measured by infrastructure
+alone.
+</p>
+
+<p>
+Kapalong's identity comes from its people,
+agricultural communities, schools, natural areas
+and traditions.
+</p>
+
+<p>
+Development should protect these strengths while
+creating new opportunities for younger generations.
+</p>
+
+<p>
+The goal should not simply be a newer Kapalong.
+The goal should be a better Kapalong.
+</p>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+     COMMUNITY
+===================================================== -->
+<section id="community" class="section">
+
+<div class="container">
+
+<div class="section-title">
+    <div class="section-number">03</div>
+    <h2>COMMUNITY VOICES</h2>
+    <div class="rule"></div>
+</div>
+
+<p class="intro">
+    The strongest stories often come from the people
+    who experience Kapalong every day.
+</p>
+
+<div class="community-grid">
+
+<!-- COMMUNITY 1 -->
+<article class="card">
+
+    <div class="card-photo photo">
+        <img
+            src="https://live.staticflickr.com/65535/52682419042_13a4337204_h.jpg"
+            alt="Kapalong community"
+        >
+    </div>
+
+    <div class="card-content">
+
+        <div class="category">PEOPLE • COMMUNITY</div>
+
+        <h3>
+            The Residents Who See Kapalong Changing
+        </h3>
+
+        <p>
+            Everyday residents have their own view
+            of what progress should look like.
+        </p>
+
+        <button class="read-btn"
+        onclick="toggleArticle('c1',this)">
+            READ MORE →
+        </button>
+
+        <div id="c1" class="more">
+
+            <p>
+                Residents see changes in their neighborhoods
+                through roads, businesses, schools and
+                public spaces.
+            </p>
+
+            <p>
+                Their experiences can provide a different
+                perspective from official statistics.
+            </p>
+
+            <div class="voice">
+                <strong>COMMUNITY VOICE</strong>
+                <p>
+                    What is the biggest change you want
+                    to see in Kapalong by 2028?
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</article>
+
+
+<!-- COMMUNITY 2 -->
+<article class="card">
+
+    <div class="card-photo photo">
+        <img
+            src="https://live.staticflickr.com/65535/52682933841_2c960e218e_h.jpg"
+            alt="Kapalong nipa hut"
+        >
+    </div>
+
+    <div class="card-content">
+
+        <div class="category">CULTURE • PEOPLE</div>
+
+        <h3>
+            Keeping Community Traditions Alive
+        </h3>
+
+        <p>
+            Modern life continues to change how
+            communities live and interact.
+        </p>
+
+        <button class="read-btn"
+        onclick="toggleArticle('c2',this)">
+            READ MORE →
+        </button>
+
+        <div id="c2" class="more">
+
+            <p>
+                Traditional spaces and practices remain
+                important reminders of community history.
+            </p>
+
+            <p>
+                Young people can play a major role in
+                keeping local traditions relevant.
+            </p>
+
+            <div class="voice">
+                <strong>COMMUNITY VOICE</strong>
+                <p>
+                    Which tradition should Kapalong
+                    never lose?
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</article>
+
+
+<!-- COMMUNITY 3 -->
+<article class="card">
+
+    <div class="card-photo photo">
+        <img
+            src="https://live.staticflickr.com/65535/52683214929_368539c52c_h.jpg"
+            alt="Kapalong local transportation"
+        >
+    </div>
+
+    <div class="card-content">
+
+        <div class="category">YOUTH • FUTURE</div>
+
+        <h3>
+            What Young Kapalong Wants Next
+        </h3>
+
+        <p>
+            Today's students will become tomorrow's
+            workers, professionals and community leaders.
+        </p>
+
+        <button class="read-btn"
+        onclick="toggleArticle('c3',this)">
+            READ MORE →
+        </button>
+
+        <div id="c3" class="more">
+
+            <p>
+                Young residents often have different
+                expectations about technology,
+                education and employment.
+            </p>
+
+            <p>
+                Listening to them can help communities
+                understand what the next generation needs.
+            </p>
+
+            <div class="voice">
+                <strong>COMMUNITY VOICE</strong>
+                <p>
+                    What kind of Kapalong do you want
+                    to live in when you are 25?
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</article>
+
+</div>
+</div>
+</section>
+
+
+<!-- =====================================================
+     AGRICULTURE
+===================================================== -->
+<section id="agriculture" class="section">
+
+<div class="container">
+
+<div class="section-title">
+    <div class="section-number">04</div>
+    <h2>AGRICULTURE</h2>
+    <div class="rule"></div>
+</div>
+
+<p class="intro">
+    Agriculture remains an important part of Kapalong's
+    local economy and identity.
+</p>
+
+<div class="agri-grid">
+
+<!-- AGRI 1 -->
+<article class="card">
+
+    <div class="card-photo photo">
+        <img
+            src="https://mindanews.com/wp-content/uploads/2024/09/16corn-942x628.jpg"
+            alt="Farmers drying corn in Kapalong"
+        >
+    </div>
+
+    <div class="card-content">
+
+        <div class="category">CORN • FARMING</div>
+
+        <h3>
+            The Farmers Behind the Harvest
+        </h3>
+
+        <p>
+            Farmers dry corn grains after harvest,
+            continuing the work beyond the field.
+        </p>
+
+        <button class="read-btn"
+        onclick="toggleArticle('a1',this)">
+            READ MORE →
+        </button>
+
+        <div id="a1" class="more">
+
+            <p>
+                In September 2024, farmers in Kapalong
+                were photographed drying corn grains
+                at a solar dryer.
+            </p>
+
+            <p>
+                The harvest season can be affected by
+                weather, production costs and market
+                conditions.
+            </p>
+
+            <p>
+                For farmers, every harvest represents
+                months of work and investment.
+            </p>
+
+        </div>
+
+    </div>
+</article>
+
+
+<!-- AGRI 2 -->
+<article class="card">
+
+    <div class="card-photo photo">
+        <img
+            src="https://edgedavao.net/wp-content/uploads/2017/01/24kapalongflood2.jpg"
+            alt="Banana plantations affected by flooding in Kapalong"
+        >
+    </div>
+
+    <div class="card-content">
+
+        <div class="category">BANANA • ENVIRONMENT</div>
+
+        <h3>
+            When Weather Meets the Farm
+        </h3>
+
+        <p>
+            Extreme weather can affect crops and
+            agricultural livelihoods.
+        </p>
+
+        <button class="read-btn"
+        onclick="toggleArticle('a2',this)">
+            READ MORE →
+        </button>
+
+        <div id="a2" class="more">
+
+            <p>
+                Flood waters have previously affected
+                banana plantations in Kapalong.
+            </p>
+
+            <p>
+                Agricultural resilience depends on
+                preparation, support and adaptation
+                to changing weather conditions.
+            </p>
+
+        </div>
+
+    </div>
+</article>
+
+
+<!-- AGRI 3 -->
+<article class="card">
+
+    <div class="card-photo photo">
+        <img
+            src="https://live.staticflickr.com/65535/52683364165_cf8542430d_h.jpg"
+            alt="Agricultural area in Kapalong"
+        >
+    </div>
+
+    <div class="card-content">
+
+        <div class="category">HARVEST • LIVELIHOOD</div>
+
+        <h3>
+            Beyond the Harvest
+        </h3>
+
+        <p>
+            Farming does not end when crops are
+            collected from the field.
+        </p>
+
+        <button class="read-btn"
+        onclick="toggleArticle('a3',this)">
+            READ MORE →
+        </button>
+
+        <div id="a3" class="more">
+
+            <p>
+                Crops need to be dried, stored,
+                transported and sold.
+            </p>
+
+            <p>
+                Each stage creates work and requires
+                resources from rural communities.
+            </p>
+
+        </div>
+
+    </div>
+</article>
+
+</div>
+</div>
+</section>
+
+
+<!-- =====================================================
+     PLACES
+===================================================== -->
+<section id="places" class="section">
+
+<div class="container">
+
+<div class="section-title">
+    <div class="section-number">05</div>
+    <h2>PLACES</h2>
+    <div class="rule"></div>
+</div>
+
+<div class="places">
+
+<div class="place-large">
+
+    <img
+        src="https://albertsiladan.home.blog/wp-content/uploads/2019/02/kapalong-town-square-park-1808949797.jpg?w=1000"
+        alt="Kapalong Town Square"
+    >
+
+    <div class="place-caption">
+        <div class="category">PUBLIC SPACE</div>
+        <h3>Kapalong Town Square</h3>
+    </div>
+
+</div>
+
+<div class="place-side">
+
+<div class="place-small">
+
+    <img
+        src="https://live.staticflickr.com/65535/52682419042_13a4337204_h.jpg"
+        alt="Kapalong front view"
+    >
+
+    <div class="place-caption">
+        <div class="category">TOWN</div>
+        <h3>Kapalong Front View</h3>
+    </div>
+
+</div>
+
+<div class="place-small">
+
+    <img
+        src="https://www.flickr.com/photos/mara_tagoon/5721650943"
+        alt="Okbot Cave in Kapalong"
+    >
+
+    <div class="place-caption">
+        <div class="category">ADVENTURE</div>
+        <h3>Okbot Cave</h3>
+    </div>
+
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+     FOOD
+===================================================== -->
+<section id="food" class="section">
+
+<div class="container">
+
+<div class="section-title">
+    <div class="section-number">06</div>
+    <h2>FOOD</h2>
+    <div class="rule"></div>
+</div>
+
+<p class="intro">
+    Food stories connect agriculture, family,
+    livelihood and Filipino culture.
+</p>
+
+<div class="food-grid">
+
+<!-- FOOD 1 -->
+<article class="card">
+
+<div class="card-photo photo">
+<img
+src="https://commons.wikimedia.org/wiki/Special:FilePath/Adobo%20Filipino%20style.jpg"
+alt="Filipino adobo"
+>
+</div>
+
+<div class="card-content">
+
+<div class="category">FILIPINO FOOD</div>
+
+<h3>
+The Dish That Belongs on Every Filipino Table
+</h3>
+
+<p>
+Adobo remains one of the most recognizable
+dishes in Filipino cuisine.
+</p>
+
+<button class="read-btn"
+onclick="toggleArticle('f1',this)">
+READ MORE →
+</button>
+
+<div id="f1" class="more">
+
+<p>
+For a Kapalong food feature, interview a local
+family about how they prepare their own version
+of adobo.
+</p>
+
+<p>
+Recipes can change from household to household,
+making food a personal part of community identity.
+</p>
+
+</div>
+
+</div>
+</article>
+
+
+<!-- FOOD 2 -->
+<article class="card">
+
+<div class="card-photo photo">
+<img
+src="https://commons.wikimedia.org/wiki/Special:FilePath/Philippine%20Food.jpg"
+alt="Philippine food"
+>
+</div>
+
+<div class="card-content">
+
+<div class="category">LOCAL TABLE</div>
+
+<h3>
+Food, Family and Filipino Life
+</h3>
+
+<p>
+Food often becomes the center of family gatherings,
+celebrations and community events.
+</p>
+
+<button class="read-btn"
+onclick="toggleArticle('f2',this)">
+READ MORE →
+</button>
+
+<div id="f2" class="more">
+
+<p>
+A strong local food story should include the
+person behind the dish.
+</p>
+
+<p>
+For the final website, add an interview with
+a Kapalong food vendor, cook or family.
+</p>
+
+</div>
+
+</div>
+</article>
+
+
+<!-- FOOD 3 -->
+<article class="card">
+
+<div class="card-photo photo">
+<img
+src="https://commons.wikimedia.org/wiki/Special:FilePath/Fruit%20and%20vegetable%20market%20in%20the%20Philippines%20-%202%20%2810696996755%29.jpg"
+alt="Philippine fruit and vegetable market"
+>
+</div>
+
+<div class="card-content">
+
+<div class="category">MARKET • PRODUCE</div>
+
+<h3>
+From Produce to the Market
+</h3>
+
+<p>
+Fresh produce connects farmers, vendors
+and consumers.
+</p>
+
+<button class="read-btn"
+onclick="toggleArticle('f3',this)">
+READ MORE →
+</button>
+
+<div id="f3" class="more">
+
+<p>
+Kapalong's agricultural identity provides
+a natural starting point for a story about
+where food comes from.
+</p>
+
+<p>
+For a stronger local article, photograph an
+actual Kapalong market or food vendor.
+</p>
+
+</div>
+
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+
+<!-- =====================================================
+     SPORTS
+===================================================== -->
+<section id="sports" class="section sports">
+
+<div class="container">
+
+<div class="section-title">
+    <div class="section-number">07</div>
+    <h2>SPORTS</h2>
+    <div class="rule"></div>
+</div>
+
+<p class="intro">
+    Sports stories should eventually feature actual
+    Kapalong schools, athletes and barangay tournaments.
+    The three images below are Philippine sports references,
+    not falsely labeled Kapalong photographs.
+</p>
+
+<div class="sports-grid">
+
+<!-- SPORT 1 -->
+<article class="card">
+
+<div class="sport-photo photo">
+<img
+src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80"
+alt="Basketball in the Philippines context"
+>
+</div>
+
+<div class="card-content">
+
+<div class="sport-number">01</div>
+
+<div class="category">BASKETBALL</div>
+
+<h3>
+The Court Where Communities Meet
+</h3>
+
+<p>
+Basketball can bring students, families and
+communities together.
+</p>
+
+<button class="read-btn"
+onclick="toggleArticle('s1',this)">
+READ MORE →
+</button>
+
+<div id="s1" class="more">
+
+<p>
+For your final publication, replace this
+reference image with a photograph from an
+actual Kapalong basketball tournament.
+</p>
+
+<p>
+Interview a player and coach about preparation,
+competition and their goals.
+</p>
+
+</div>
+
+</div>
+</article>
+
+
+<!-- SPORT 2 -->
+<article class="card">
+
+<div class="sport-photo photo">
+<img
+src="https://images.unsplash.com/photo-1592656094267-764a45160876?auto=format&fit=crop&w=1200&q=80"
+alt="Volleyball"
+>
+</div>
+
+<div class="card-content">
+
+<div class="sport-number">02</div>
+
+<div class="category">VOLLEYBALL</div>
+
+<h3>
+Teamwork Beyond the Net
+</h3>
+
+<p>
+Volleyball rewards communication, discipline
+and trust between teammates.
+</p>
+
+<button class="read-btn"
+onclick="toggleArticle('s2',this)">
+READ MORE →
+</button>
+
+<div id="s2" class="more">
+
+<p>
+A school volleyball team can provide a strong
+human-interest story about teamwork.
+</p>
+
+<p>
+Use your own Kapalong school photograph here
+when available.
+</p>
+
+</div>
+
+</div>
+</article>
+
+
+<!-- SPORT 3 -->
+<article class="card">
+
+<div class="sport-photo photo">
+<img
+src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1200&q=80"
+alt="Running and athletics"
+>
+</div>
+
+<div class="card-content">
+
+<div class="sport-number">03</div>
+
+<div class="category">ATHLETICS</div>
+
+<h3>
+Running Toward the Finish Line
+</h3>
+
+<p>
+Athletics develops patience, endurance and
+discipline among young competitors.
+</p>
+
+<button class="read-btn"
+onclick="toggleArticle('s3',this)">
+READ MORE →
+</button>
+
+<div id="s3" class="more">
+
+<p>
+Feature a real Kapalong student athlete,
+their training routine and their goals.
+</p>
+
+<p>
+The best sports stories focus not only on
+winning but on the person behind the athlete.
+</p>
+
+</div>
+
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+
+<!-- =====================================================
+     SPECIAL REPORT
+===================================================== -->
+<section class="special">
+
+<div class="container">
+
+<div class="special-head">
+
+<div class="category">
+SPECIAL REPORT • KAPALONG 2028
+</div>
+
+<h2>
+The People Who Will Build Kapalong's Future
+</h2>
+
+<div class="meta">
+AUGUST 27, 2028 • KAPALONG, DAVAO DEL NORTE
+<br>
+KAPALONG 2028 EDITORIAL DESK
+</div>
+
+</div>
+
+<div class="special-photo photo">
+
+<img
+src="https://live.staticflickr.com/65535/52682934141_43a7d53605_h.jpg"
+alt="Kapalong transportation"
+>
+
+</div>
+
+<div class="article">
+
+<p>
+The future of Kapalong will not be built by
+infrastructure alone. It will be built by people.
+</p>
+
+<p>
+Every morning, farmers enter their fields.
+Teachers enter classrooms. Students prepare
+for another day of learning. Workers travel
+to their jobs.
+</p>
+
+<p>
+These activities may appear ordinary, but
+together they form the foundation of a community.
+</p>
+
+<p>
+Agriculture remains an important part of
+Kapalong's local story. The farms surrounding
+rural communities represent both livelihood
+and tradition.
+</p>
+
+<p>
+At the same time, Kapalong continues to adapt
+to technology, infrastructure and new economic
+opportunities.
+</p>
+
+<p>
+Young people now have access to information
+and technology that previous generations could
+only imagine.
+</p>
+
+<p>
+But technology cannot replace community.
+Development cannot replace identity.
+</p>
+
+<p>
+The strongest future is one that combines both.
+</p>
+
+<p>
+Kapalong can move forward while continuing
+to value its farmers, teachers, workers,
+families and young people.
+</p>
+
+<p>
+The most important story may therefore not
+be what Kapalong builds next.
+</p>
+
+<p>
+It may be about the people who decide what
+is worth building.
+</p>
+
+</div>
+</div>
+</section>
+
+
+<!-- QUOTE -->
+<section class="quote">
+
+<div class="quote-mark">“</div>
+
+<blockquote>
+The future of a community begins with the people
+who believe they can make it better.
+</blockquote>
+
+<span class="quote-source">
+KAPALONG 2028 • THE LOCAL JOURNAL
+</span>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+<div class="footer-logo">
+KAPALONG
+</div>
+
+<div class="footer-text">
+A LOCAL JOURNAL FOR THE FUTURE
+<br><br>
+KAPALONG • DAVAO DEL NORTE • PHILIPPINES
+<br><br>
+© 2028 KAPALONG 2028
+</div>
+
+</footer>
+
+
+<script>
+
+/* READ MORE */
+
+function toggleArticle(id,button){
+
+    const article=document.getElementById(id);
+
+    article.classList.toggle("open");
+
+    if(article.classList.contains("open")){
+        button.textContent="READ LESS ↑";
+    }else{
+        button.textContent="READ MORE →";
+    }
+
+}
+
+/* SMOOTH NAVIGATION */
+
+document.querySelectorAll("nav a").forEach(link=>{
+
+    link.addEventListener("click",function(e){
+
+        e.preventDefault();
+
+        const target=document.querySelector(
+            this.getAttribute("href")
+        );
+
+        if(target){
+            target.scrollIntoView({
+                behavior:"smooth",
+                block:"start"
+            });
+        }
+
+    });
+
+});
+
+/* COVER BUTTON */
+
+document.querySelector(".cover-button")
+.addEventListener("click",function(e){
+
+    e.preventDefault();
+
+    document.querySelector("#news").scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+
+});
+
+</script>
+
+</body>
+</html>
